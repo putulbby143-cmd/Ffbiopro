@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HABIB BIO PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --neon: #00f5ff;
+    --neon2: #ff00c8;
+    --gold: #ffd700;
+    --glass-bg: rgba(255,255,255,0.10);
+    --glass-border: rgba(255,255,255,0.22);
+  }
+
+  body {
+    min-height: 100vh;
+    background: #0d0d1a;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 16px 60px;
+    position: relative;
+  }
+
+  /* Animated BG */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(0,245,255,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(255,0,200,0.13) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 50% 50%, rgba(100,0,255,0.10) 0%, transparent 70%);
+    animation: bgPulse 8s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes bgPulse {
+    0%   { opacity: 0.7; transform: scale(1); }
+    100% { opacity: 1;   transform: scale(1.05); }
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatOrb linear infinite;
+    will-change: transform;
+  }
+  .orb1 { width:300px;height:300px;background:rgba(0,245,255,0.09);top:-80px;left:-80px;animation-duration:20s; }
+  .orb2 { width:200px;height:200px;background:rgba(255,0,200,0.09);bottom:-60px;right:-40px;animation-duration:25s;animation-direction:reverse; }
+  .orb3 { width:150px;height:150px;background:rgba(255,215,0,0.07);top:50%;left:10%;animation-duration:18s; }
+  .orb4 { width:350px;height:350px;background:rgba(220,230,255,0.05);top:30%;right:-60px;animation-duration:22s;animation-direction:reverse; }
+
+  @keyframes floatOrb {
+    0%   { transform: translate(0,0) rotate(0deg); }
+    33%  { transform: translate(30px,-20px) rotate(120deg); }
+    66%  { transform: translate(-20px,30px) rotate(240deg); }
+    100% { transform: translate(0,0) rotate(360deg); }
+  }
+
+  /* Grid lines BG */
+  .grid-bg {
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* MAIN CONTAINER */
+  .container {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 520px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 28px 20px 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+    position: relative; overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon), var(--neon2), transparent);
+    animation: scanLine 3s linear infinite;
+  }
+  @keyframes scanLine {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .logo-icon {
+    font-size: 2.2rem; margin-bottom: 6px;
+    animation: iconPulse 2s ease-in-out infinite;
+  }
+  @keyframes iconPulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.1); }
+  }
+
+  .title-wrap {
+    position: relative; display: inline-block;
+  }
+  .title {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.3rem; font-weight: 900;
+    letter-spacing: 5px;
+    line-height: 1.1;
+    position: relative;
+    display: inline-block;
+  }
+  .title .word-habib {
+    background: linear-gradient(90deg, #fff 0%, #00f5ff 40%, #ffffff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 12px rgba(0,245,255,0.9));
+    animation: habibGlow 2.5s ease-in-out infinite alternate;
+  }
+  .title .word-bio {
+    background: linear-gradient(90deg, #ff00c8, #ff69b4, #ff00c8);
+    background-size: 200%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 12px rgba(255,0,200,0.9));
+    animation: bioGlow 2.5s ease-in-out infinite alternate-reverse;
+  }
+  .title .word-pro {
+    background: linear-gradient(90deg, #ffd700, #fff7a0, #ffd700);
+    background-size: 200%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 14px rgba(255,215,0,1));
+    animation: proGlow 1.8s ease-in-out infinite alternate;
+    font-size: 1.1em;
+  }
+  @keyframes habibGlow {
+    0%   { filter: drop-shadow(0 0 8px rgba(0,245,255,0.7)); }
+    100% { filter: drop-shadow(0 0 22px rgba(0,245,255,1)) drop-shadow(0 0 40px rgba(0,245,255,0.4)); }
+  }
+  @keyframes bioGlow {
+    0%   { filter: drop-shadow(0 0 8px rgba(255,0,200,0.7)); }
+    100% { filter: drop-shadow(0 0 22px rgba(255,0,200,1)) drop-shadow(0 0 40px rgba(255,0,200,0.4)); }
+  }
+  @keyframes proGlow {
+    0%   { filter: drop-shadow(0 0 10px rgba(255,215,0,0.8)); }
+    100% { filter: drop-shadow(0 0 28px rgba(255,215,0,1)) drop-shadow(0 0 50px rgba(255,215,0,0.5)); }
+  }
+  .title-underline {
+    height: 2px; margin: 8px auto 0;
+    width: 80%;
+    background: linear-gradient(90deg, transparent, #00f5ff, #ff00c8, #ffd700, transparent);
+    border-radius: 2px;
+    animation: underlinePulse 3s ease-in-out infinite;
+  }
+  @keyframes underlinePulse {
+    0%,100% { opacity: 0.5; transform: scaleX(0.7); }
+    50%      { opacity: 1;   transform: scaleX(1); }
+  }
+  .subtitle {
+    font-size: 0.72rem; letter-spacing: 5px; color: rgba(255,255,255,0.35);
+    margin-top: 10px; text-transform: uppercase;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  /* COLOR PALETTE */
+  .palette-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 16px 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .palette-label {
+    font-size: 0.65rem; letter-spacing: 3px; color: rgba(255,255,255,0.35);
+    text-transform: uppercase; margin-bottom: 12px; font-family: 'Orbitron', monospace;
+  }
+  .colors-grid {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .color-box {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .color-box:hover  { transform: translateY(-3px) scale(1.08); }
+  .color-box:active { transform: scale(0.94); }
+
+  .color-swatch {
+    width: 38px; height: 38px; border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.35);
+    position: relative; overflow: hidden;
+    box-shadow: 0 0 10px var(--glow, rgba(255,255,255,0.4)), 0 2px 8px rgba(0,0,0,0.5);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    filter: brightness(1.15) saturate(1.3);
+  }
+  .color-box:hover .color-swatch {
+    box-shadow: 0 0 18px var(--glow, rgba(255,255,255,0.7)), 0 4px 20px rgba(0,0,0,0.5);
+    filter: brightness(1.35) saturate(1.5);
+  }
+  .color-swatch::after {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.35s ease;
+  }
+  .color-box:hover .color-swatch::after { left: 150%; }
+
+  .color-code {
+    font-size: 0.52rem; color: rgba(255,255,255,0.45);
+    font-family: 'Orbitron', monospace; letter-spacing: 0.5px;
+  }
+
+  /* GLASS CARD */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+    position: relative;
+  }
+
+  .field-label {
+    font-size: 0.65rem; letter-spacing: 3px; color: rgba(255,255,255,0.35);
+    text-transform: uppercase; margin-bottom: 10px;
+    font-family: 'Orbitron', monospace;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .field-label span { color: var(--neon); }
+
+  .input-wrap {
+    position: relative;
+  }
+  .input-wrap::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--neon), var(--neon2));
+    border-radius: 0 0 4px 4px;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .input-wrap:focus-within::before { transform: scaleX(1); }
+
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    letter-spacing: 1px;
+  }
+  input:focus {
+    border-color: rgba(0,245,255,0.4);
+    background: rgba(0,245,255,0.04);
+  }
+  input::placeholder { color: rgba(255,255,255,0.2); font-weight: 400; }
+
+  /* BIO TEXTAREA */
+  .bio-wrap {
+    position: relative;
+  }
+  .bio-wrap textarea {
+    width: 100%;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    outline: none;
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    letter-spacing: 0.5px;
+  }
+  .bio-wrap textarea:focus {
+    border-color: rgba(0,245,255,0.4);
+    background: rgba(0,245,255,0.03);
+  }
+  .bio-wrap textarea::placeholder { color: rgba(255,255,255,0.2); }
+
+  .char-count {
+    text-align: right; font-size: 0.6rem;
+    color: rgba(255,255,255,0.25); margin-top: 6px;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* SUBMIT BUTTON */
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    border: none; border-radius: 14px;
+    background: linear-gradient(135deg, #00c8ff, #7b00ff, #ff00c8);
+    background-size: 200% 200%;
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem; font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+    animation: gradientShift 4s ease infinite;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 20px rgba(0,200,255,0.3);
+    -webkit-tap-highlight-color: transparent;
+  }
+  @keyframes gradientShift {
+    0%,100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  .btn-submit:hover  { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,200,255,0.45); }
+  .btn-submit:active { transform: scale(0.97); }
+  .btn-submit::before {
+    content: '';
+    position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s ease;
+  }
+  .btn-submit:hover::before { left: 100%; }
+
+  .btn-submit.loading {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem; letter-spacing: 2px;
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.success {
+    background: rgba(0,245,100,0.15);
+    border: 1px solid rgba(0,245,100,0.3);
+    color: #00f564;
+    box-shadow: 0 4px 20px rgba(0,245,100,0.2);
+  }
+  .toast.error {
+    background: rgba(255,50,80,0.15);
+    border: 1px solid rgba(255,50,80,0.3);
+    color: #ff3250;
+    box-shadow: 0 4px 20px rgba(255,50,80,0.2);
+  }
+
+  /* COLOR RIPPLE */
+  @keyframes rippleAnim {
+    0%   { transform: scale(0); opacity: 0.6; }
+    100% { transform: scale(4); opacity: 0; }
+  }
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: rippleAnim 0.5s ease-out forwards;
+  }
+
+  /* FOOTER */
+  #__cr {
+    position: fixed; bottom: 12px; left: 0; right: 0;
+    text-align: center;
+    font-size: 0.78rem; letter-spacing: 2px;
+    color: rgba(255,255,255,0.2);
+    font-family: 'Orbitron', monospace;
+    text-transform: uppercase;
+    z-index: 10;
+    user-select: none;
+  }
+  #__cr b { color: rgba(0,245,255,0.4); font-weight: 400; }
+
+  /* Liquid shimmer on cards */
+  .glass-card::after, .palette-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%, rgba(255,255,255,0.02) 100%);
+    pointer-events: none;
+  }
+
+  /* Animated border */
+  .header { animation: borderPulse 4s ease-in-out infinite; }
+  @keyframes borderPulse {
+    0%,100% { border-color: rgba(255,255,255,0.12); }
+    50%      { border-color: rgba(0,245,255,0.25); }
+  }
+
+  /* Eye icon */
+  .eye-btn {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none;
+    color: rgba(255,255,255,0.3); cursor: pointer;
+    font-size: 1rem; line-height: 1;
+    transition: color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .eye-btn:hover { color: var(--neon); }
+
+  input.padded { padding-right: 44px; }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="orb orb4"></div>
+<div class="grid-bg"></div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-icon">⚡</div>
+    <div class="title">
+      <span class="word-habib">HABIB</span>&nbsp;<span class="word-bio">BIO</span>&nbsp;<span class="word-pro">PRO</span>
+    </div>
+    <div class="title-underline"></div>
+    <div class="subtitle">Advanced Bio Upload System</div>
+  </div>
+
+  <!-- COLOR PALETTE -->
+  <div class="palette-card">
+    <div class="palette-label">🎨 Color Palette — Click to Insert</div>
+    <div class="colors-grid" id="colorsGrid"></div>
+  </div>
+
+  <!-- ACCESS TOKEN -->
+  <div class="glass-card">
+    <div class="field-label"><span>◈</span> Access Token</div>
+    <div class="input-wrap">
+      <input class="padded" type="password" id="tokenInput" placeholder="Enter your access token...">
+      <button class="eye-btn" onclick="toggleEye()" id="eyeBtn">👁</button>
+    </div>
+  </div>
+
+  <!-- BIO -->
+  <div class="glass-card">
+    <div class="field-label"><span>◈</span> Bio Content</div>
+    <div class="bio-wrap">
+      <textarea id="bioInput" placeholder="Write your bio here... click a color above to insert color code ✨"></textarea>
+    </div>
+    <div class="char-count" id="charCount">0 chars</div>
+  </div>
+
+  <!-- SUBMIT -->
+  <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">
+    ⚡ UPLOAD BIO
+  </button>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ui root -->
+
+<script>
+// ── COLOR DATA ──────────────────────────────────────────────
+const colors = [
+  { hex: '#FF0000', name: 'Red' },
+  { hex: '#FF4500', name: 'OrangeRed' },
+  { hex: '#FF8C00', name: 'Orange' },
+  { hex: '#FFD700', name: 'Gold' },
+  { hex: '#FFFF00', name: 'Yellow' },
+  { hex: '#ADFF2F', name: 'GreenYellow' },
+  { hex: '#00FF00', name: 'Lime' },
+  { hex: '#00FA9A', name: 'MedSpring' },
+  { hex: '#00FFFF', name: 'Cyan' },
+  { hex: '#00BFFF', name: 'DeepSkyBlue' },
+  { hex: '#1E90FF', name: 'DodgerBlue' },
+  { hex: '#0000FF', name: 'Blue' },
+  { hex: '#8A2BE2', name: 'BlueViolet' },
+  { hex: '#FF00FF', name: 'Magenta' },
+  { hex: '#FF69B4', name: 'HotPink' },
+  { hex: '#FF1493', name: 'DeepPink' },
+  { hex: '#FFFFFF', name: 'White' },
+  { hex: '#C0C0C0', name: 'Silver' },
+  { hex: '#808080', name: 'Gray' },
+  { hex: '#000000', name: 'Black' },
+];
+
+// ── BUILD PALETTE ────────────────────────────────────────────
+const grid = document.getElementById('colorsGrid');
+colors.forEach(c => {
+  const box = document.createElement('div');
+  box.className = 'color-box';
+  box.title = `Insert ${c.hex}`;
+
+  const swatch = document.createElement('div');
+  swatch.className = 'color-swatch';
+  swatch.style.background = c.hex;
+  if (c.hex === '#000000') swatch.style.border = '1.5px solid rgba(255,255,255,0.25)';
+
+  const code = document.createElement('div');
+  code.className = 'color-code';
+  code.textContent = c.hex;
+
+  box.appendChild(swatch);
+  box.appendChild(code);
+
+  box.addEventListener('click', (e) => {
+    insertColorCode(c.hex, swatch, e);
+  });
+
+  grid.appendChild(box);
+});
+
+// ── INSERT COLOR INTO BIO ────────────────────────────────────
+function insertColorCode(hex, swatchEl, e) {
+  const ta = document.getElementById('bioInput');
+  const start = ta.selectionStart;
+  const end   = ta.selectionEnd;
+  const val   = ta.value;
+  const code  = `[${hex.replace('#','')}]`;
+  ta.value = val.slice(0, start) + code + val.slice(end);
+  ta.selectionStart = ta.selectionEnd = start + code.length;
+  ta.focus();
+  updateCharCount();
+
+  // Ripple effect
+  const rect = swatchEl.getBoundingClientRect();
+  const ripple = document.createElement('div');
+  ripple.className = 'ripple';
+  const size = 36;
+  ripple.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${e.clientX - rect.left - size/2}px;
+    top:${e.clientY - rect.top - size/2}px;
+    background:${hex};
+  `;
+  swatchEl.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 500);
+
+  // Flash bio box
+  ta.style.borderColor = hex;
+  ta.style.boxShadow = `0 0 16px ${hex}88`;
+  setTimeout(() => {
+    ta.style.borderColor = '';
+    ta.style.boxShadow = '';
+  }, 600);
+}
+
+// ── CHAR COUNT ───────────────────────────────────────────────
+const bioInput = document.getElementById('bioInput');
+function updateCharCount() {
+  const n = bioInput.value.length;
+  document.getElementById('charCount').textContent = `${n} char${n !== 1 ? 's' : ''}`;
+}
+bioInput.addEventListener('input', updateCharCount);
+
+// ── EYE TOGGLE ───────────────────────────────────────────────
+function toggleEye() {
+  const inp = document.getElementById('tokenInput');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+// ── TOAST ────────────────────────────────────────────────────
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => { t.className = 'toast'; }, 3000);
+}
+
+// ── SUBMIT ───────────────────────────────────────────────────
+async function handleSubmit() {
+  const token = document.getElementById('tokenInput').value.trim();
+  const bio   = document.getElementById('bioInput').value.trim();
+  const btn   = document.getElementById('submitBtn');
+
+  if (!token) { showToast('⚠ Access token required!', 'error'); return; }
+  if (!bio)   { showToast('⚠ Bio cannot be empty!',   'error'); return; }
+
+  btn.classList.add('loading');
+  btn.textContent = '⏳ UPLOADING...';
+
+  try {
+    const url = `https://rizerxlongbioall.vercel.app//bio_upload?access=${encodeURIComponent(token)}&bio=${encodeURIComponent(bio)}`;
+    const res = await fetch(url);
+    btn.classList.remove('loading');
+    btn.textContent = '⚡ UPLOAD BIO';
+    if (res.ok) showToast('✅ Bio uploaded successfully!', 'success');
+    else        showToast('❌ Upload failed. Check token.', 'error');
+  } catch {
+    btn.classList.remove('loading');
+    btn.textContent = '⚡ UPLOAD BIO';
+    showToast('❌ Network error. Try again.', 'error');
+  }
+}
+
+// ── FOOTER INJECT ─────────────────────────────────────────────
+(function(){
+  var d=document,e=d.createElement('div');
+  e.id='__cr';
+  var p=[80,79,87,69,82,69,68,32,66,89,32];
+  var s=[70,32,88,32,70,117,104,88];
+  var pt=p.map(function(c){return String.fromCharCode(c);}).join('');
+  var st=s.map(function(c){return String.fromCharCode(c);}).join('');
+  e.innerHTML=pt+'<b>'+st+'</b>';
+  d.body.appendChild(e);
+})();
+</script>
+</body>
+</html>
